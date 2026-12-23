@@ -58,13 +58,13 @@ The whole skill is a single self-contained file: [`.agents/skills/ai-guidelines/
 
 The skill also fixes how the agent reports back: **open** with the source of truth and its assumptions (one line each), and **close** with what it ran and what it returned — or a plain statement that the work is unverified. Rule 4 defines four acceptable rungs of evidence: an automated check, a build plus concrete manual repro, observable evidence (log/trace/screenshot), or an explicit "unverified". Saying nothing is not one of them.
 
-> **Tradeoff:** these guidelines bias toward caution over speed. For trivial tasks, use judgment.
+> **Tradeoff:** these guidelines trade some speed for fewer wrong, out-of-scope, or irreversible changes. For trivial tasks, use judgment.
 
 ---
 
 ## 🚨 Failure Catalog
 
-The skill actively instructs the agent to catch itself if it attempts any of these common failure patterns:
+The rules above are written to block these common failure patterns:
 
 | Rule       | Prevented Behavior                                                                                                                                 |
 | :--------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -72,7 +72,7 @@ The skill actively instructs the agent to catch itself if it attempts any of the
 | **Rule 1** | Inventing an interface, flag, version, or file path; citing uninspected files; asking what the codebase could answer.                              |
 | **Rule 2** | Duplicating existing utility logic; adding unasked dependencies; premature abstractions.                                                           |
 | **Rule 3** | Reformatting untouched lines; deleting adjacent comments; using `... rest unchanged` placeholders; editing from a stale read.                      |
-| **Rule 4** | Reporting done without running verification; weakening/skipping failing tests; leaving stubs or skipped parts unflagged; guessing past 2 failures. |
+| **Rule 4** | Reporting done without running verification; weakening/skipping failing tests; leaving stubs or skipped parts unflagged; guessing on after 2 failures without new evidence. |
 | **Rule 5** | Guarding at failure sites without examining root cause; swallowing errors into empty handlers.                                                     |
 | **Rule 6** | Git force-pushing, wiping unstaged files, altering release configs, or logging credentials.                                                        |
 | **Rule 7** | Reversing a verified correct answer solely due to user pushback.                                                                                   |

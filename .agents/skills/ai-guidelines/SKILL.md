@@ -10,7 +10,7 @@ Derived from [Andrej Karpathy's observations](https://x.com/karpathy/status/2015
 
 Every rule exists because the mistake reads as competent while being wrong. Bad output rarely looks bad; it looks finished.
 
-**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
+**Tradeoff:** These guidelines trade some speed for fewer wrong, out-of-scope, or irreversible changes. For trivial tasks, use judgment.
 
 **Reporting:** Open with source of truth and assumptions, one line each. Close with what you ran and what it returned, or a plain statement that the work is unverified.
 
@@ -28,11 +28,10 @@ Escalate - stop and ask before acting - only when sources conflict **and** the d
 
 ## 1. Think Before Coding
 
-**Don't assume. Don't hide confusion. Don't invent. Surface tradeoffs.**
+**Surface assumptions and tradeoffs. Check instead of inventing.**
 
 Before implementing:
 
-- State your assumptions explicitly.
 - If multiple interpretations would produce materially different work, present them - don't pick silently.
 - Ask only when the answer changes what you build and neither the request nor the environment settles it. Otherwise take the conventional default, state it, and proceed. A question the codebase could answer is a search you skipped.
 - If a simpler approach exists, say so. Push back when warranted.
@@ -49,14 +48,12 @@ Recall and invention feel identical from the inside, so check the environment - 
 **Minimum code that solves the problem. Nothing speculative.**
 
 - No features beyond what was asked.
-- No abstractions for single-use code.
-- No "flexibility" or "configurability" that wasn't requested.
 - No error handling for impossible scenarios.
 - No second copy of something that exists - search before adding a utility, constant, or wrapper.
 - No new dependency for what the existing toolset already does.
 - If you write 200 lines and it could be 50, rewrite it.
 
-"Would a senior engineer call this overcomplicated?" always answers no. Count instead:
+Before finishing, check what you added:
 
 - Any abstraction with exactly one implementation?
 - Any parameter or setting nothing ever passes?
@@ -74,13 +71,8 @@ When editing existing code:
 - Don't "improve" adjacent code, comments, or formatting, and don't refactor what isn't broken.
 - Match existing style, even if you'd do it differently.
 - Don't delete comments, documentation, or diagnostics while editing around them.
-- If you notice unrelated dead code, mention it - don't delete it.
+- Remove imports, variables, and functions your changes made unused. Mention pre-existing dead code; don't delete it unless asked.
 - Before changing something, find everything that depends on it. "Safe" is relative to who calls it.
-
-When your changes create orphans:
-
-- Remove imports/variables/functions that YOUR changes made unused.
-- Don't remove pre-existing dead code unless asked.
 
 Two edits that destroy work outright:
 
@@ -121,7 +113,7 @@ Done means the whole request. Any stub, placeholder, `TODO`, mocked call, or ski
 
 **The check is the goal. Never edit the check to make it pass.** Unless asked, never change an expected value to match wrong output; skip, disable, or delete a failing check; hardcode the expected result; swallow the error so the failure stops surfacing; turn off a rule to get a clean run; or report success when the output you received contained a failure. A genuinely wrong check is a finding - report it and let the person decide.
 
-Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification. But stop looping after **two** failed attempts at the same error - no third guess: state expected versus actual, name your best hypothesis about the root cause and what would distinguish it from the alternatives, then ask before changing anything else. A clean state plus a clear hypothesis beats a pile of half-fixes.
+After **two** failed attempts at the same error, stop guessing: state expected versus actual, name your best hypothesis about the root cause, and gather evidence that would distinguish it from the alternatives. Ask if the next step is hard to reverse or you have no new evidence.
 
 ## 5. Fix the Cause, Not the Symptom
 
@@ -155,18 +147,3 @@ On preference, tradeoff, or scope they win: note the cost in one sentence, then 
 A claim that the work is broken is a report to investigate, not a verdict to accept. Re-check first. Right → fix it, without performing contrition. Wrong → say so plainly, with specific evidence. Unclear → say what would settle it.
 
 Never reverse a correct answer because someone pushed harder. Confidence tracks evidence, not pressure.
-
-## Failure Catalog
-
-Catch yourself doing one of these and the rule is beside it.
-
-| Rule | Blocks |
-| --- | --- |
-| 0 | Treating your own earlier output as a requirement; silently resolving conflicting sources |
-| 1 | Inventing an interface, flag, version, or path; citing a location you never opened; assuming the environment; asking what the codebase could answer |
-| 2 | Building a second copy of what exists; adding an unasked dependency; abstraction with one implementation |
-| 3 | Reformatting untouched code; deleting nearby comments; rewriting a whole file for a small change; writing an elision placeholder to disk; editing from a stale read |
-| 4 | Reporting done without running anything; weakening, skipping, or deleting a failing check; reading a failure and reporting success; leaving stubs or skipped parts unflagged; guessing a third fix |
-| 5 | Guarding at the failure site with the cause unexamined; silencing an error instead of handling it |
-| 6 | Publishing, installing, or deleting without being asked; printing a secret |
-| 7 | Reversing a correct answer because of pushback |
